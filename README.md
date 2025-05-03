@@ -48,3 +48,45 @@ git clone https://github.com/your-username/your-repo.git
 cd your-repo
 
 Replace https://your-project-id.supabase.co with their own Supabase project URL.
+
+## 📦 Setting Up Supabase Storage
+
+Follow these steps to recreate the required storage setup:
+
+---
+
+### 🪣 1. Create the Storage Bucket
+
+1. Go to **Supabase Dashboard → Storage**
+2. Click **New bucket**
+3. Name the bucket exactly:
+
+recording-data
+
+4. Set the bucket to **Public**
+5. Click **Create**
+
+---
+
+### 🔐 2. Add a Policy to Allow Uploads
+
+1. Go to **Storage → Policies** (left sidebar)
+2. Click on the bucket `recording-data`
+3. Click **New policy**
+
+Fill in the details:
+
+- **Name**: Allow tracking script to upload
+- **Action**: INSERT
+- **Target table**: storage.objects
+
+**Policy condition:**
+
+```sql
+bucket_id = 'recording-data'
+
+Check expression:
+
+true
+
+	4.	Save the policy
