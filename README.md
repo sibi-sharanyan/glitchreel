@@ -15,3 +15,36 @@ SUPABASE_URL=
 SUPABASE_SERVICE_ROLE_KEY=
 IPINFO_TOKEN=
 RESEND_API_KEY=
+
+The directory integration_script is the script that will be used to integrate the app with your target website. You need to craete a .env there as well and add the following
+
+VITE_SUPABASE_PROJECT_URL=
+VITE_SUPABASE_API_KEY=
+
+
+## 🛠️ Setting up Supabase Backend
+
+To replicate the Supabase backend used in this project:
+
+### 1. 🧱 Create a Supabase project
+Go to [https://app.supabase.com](https://app.supabase.com), sign in, and create a new project.
+
+### 2. 🧪 Get your database credentials
+From the Supabase Dashboard:
+- Go to **Project Settings → Database**
+- Note down:
+  - Host
+  - Port (5432)
+  - Database name
+  - User (usually `postgres`)
+  - Password
+
+Or click the "Connection string" option and copy the **`psql` connection string**.
+
+### 3. ⬇️ Clone this repo and go to the project directory
+
+```bash
+git clone https://github.com/your-username/your-repo.git
+cd your-repo
+
+Replace https://your-project-id.supabase.co with their own Supabase project URL.
