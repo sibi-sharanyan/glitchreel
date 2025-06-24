@@ -12,14 +12,11 @@ import LoginPage from "./modules/LoginPage.tsx";
 import RecordingsTable from "./modules/RecordingsTable.tsx";
 import IntegratePage from "./modules/IntegratePage.tsx";
 import { Toaster } from "@/components/ui/toaster";
-import LoginError from "./modules/LoginError.tsx";
 import AuthProvider from "./modules/AuthProvider.tsx";
 import ProtectedRoute from "./modules/ProtectedRoute.tsx";
 import Dashboard from "./modules/Dahboard.tsx";
 import { createClient } from "@supabase/supabase-js";
 import AuthRoute from "./modules/AuthRoute.tsx";
-import AppSumoLoginPage from "./modules/AppSumoLoginPage.tsx";
-import AppSumoAdminLoginPage from "./modules/AppSumoAdminLoginPage.tsx";
 import SettingsPage from "./modules/SettingsPage.tsx";
 
 const queryClient = new QueryClient();
@@ -45,14 +42,6 @@ const router = createBrowserRouter([
       {
         path: "/auth/login",
         element: <LoginPage />,
-      },
-      {
-        path: "/auth/redeem-ltd-code",
-        element: <AppSumoLoginPage />,
-      },
-      {
-        path: "/auth/test-account-login",
-        element: <AppSumoAdminLoginPage />,
       },
     ],
   },

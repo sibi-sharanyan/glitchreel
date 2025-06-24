@@ -1,9 +1,9 @@
-import { Bug, Play, StopCircle, XIcon, RefreshCw, X } from "lucide-react";
+import { StopCircle, X } from "lucide-react";
 import { useMainStore } from "./store";
 import { createClient } from "@supabase/supabase-js";
 import { browserConsoleRecord } from "./plugins/console-record";
 import { getRecordNetworkPlugin } from "./plugins/record";
-import { fetchData, generateUUID, getClientDetails, replaceSecrets, updateData } from "./utils";
+import { generateUUID, getClientDetails, replaceSecrets } from "./utils";
 import { useEffect, useState } from "react";
 import { loadingGif } from "./loading";
 import fixWebmDuration from "fix-webm-duration";
@@ -26,25 +26,22 @@ const getSupportedMimeType = () => {
     "video/webm;codecs=vp9,opus",
     "video/webm;codecs=vp8",
     "video/webm;codecs=vp9",
-    "video/webm"
+    "video/webm",
   ];
 
-  return possibleTypes.find(type => MediaRecorder.isTypeSupported(type)) || "";
+  return (
+    possibleTypes.find((type) => MediaRecorder.isTypeSupported(type)) || ""
+  );
 };
 
+let apiKey = "";
 
-let apiKey = '';
-
-
-document.addEventListener('DOMContentLoaded', function () {
-  const scriptTag = document.getElementById('glitch-reel-script');
-  const _apiKey = scriptTag?.getAttribute('glitch-reel-api-key');
+document.addEventListener("DOMContentLoaded", function () {
+  const scriptTag = document.getElementById("glitch-reel-script");
+  const _apiKey = scriptTag?.getAttribute("glitch-reel-api-key");
 
   apiKey = _apiKey || apiKey;
 });
-
-
-
 
 let startTime = 0;
 let endTime = 0;
@@ -54,18 +51,16 @@ declare global {
     GlitchReel: {
       username: string;
       state: Record<string, string>;
-    }
+    };
   }
 }
 
-
 window.GlitchReel = {
-  username: 'anonymous',
+  username: "anonymous",
   state: {},
 };
 
 function App() {
-
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isBeingSaved, setIsBeingSaved] = useState(false);
 
@@ -80,7 +75,6 @@ function App() {
       if (state) {
         window.GlitchReel.state = state;
       }
-
     };
 
     return () => {
@@ -92,15 +86,19 @@ function App() {
 
   const handleRecorderError = async (retryCount: number) => {
     if (mediaRecorder && mediaRecorder.state !== "inactive") {
-      mediaRecorder.stream.getTracks().forEach(track => track.stop());
+      mediaRecorder.stream.getTracks().forEach((track) => track.stop());
       mediaRecorder.stop();
     }
     setIsRecording(false);
     if (retryCount < maxRetries) {
-      console.log(`Retrying to start recording after error... Attempt ${retryCount + 1}`);
+      console.log(
+        `Retrying to start recording after error... Attempt ${retryCount + 1}`
+      );
       setTimeout(() => startScreenRecording(retryCount + 1), retryDelay);
     } else {
-      console.error("Max retry attempts reached. Unable to start screen recording.");
+      console.error(
+        "Max retry attempts reached. Unable to start screen recording."
+      );
     }
   };
 
@@ -111,17 +109,20 @@ function App() {
     try {
       const videoStream = await navigator.mediaDevices.getDisplayMedia({
         video: true,
-        audio: true
+        audio: true,
       });
 
       const audioStream = await navigator.mediaDevices.getUserMedia({
-        audio: true
+        audio: true,
       });
 
-      const tracks = [...videoStream.getVideoTracks(), ...audioStream.getAudioTracks()];
+      const tracks = [
+        ...videoStream.getVideoTracks(),
+        ...audioStream.getAudioTracks(),
+      ];
       const combinedStream = new MediaStream(tracks);
 
-      combinedStream.getTracks().forEach(track => {
+      combinedStream.getTracks().forEach((track) => {
         track.onended = () => {
           handleExternalStop();
         };
@@ -156,7 +157,6 @@ function App() {
       };
 
       mediaRecorder.start();
-
     } catch (error) {
       console.error("Error starting screen recording:", error);
 
@@ -167,7 +167,9 @@ function App() {
         setTimeout(() => startScreenRecording(retryCount + 1), retryDelay);
       } else {
         setIsRecording(false);
-        console.error("Max retry attempts reached. Unable to start screen recording.");
+        console.error(
+          "Max retry attempts reached. Unable to start screen recording."
+        );
       }
     }
   };
@@ -195,7 +197,7 @@ function App() {
       };
 
       // Stop each track on the stream to ensure the browser indicator is removed
-      mediaRecorder.stream.getTracks().forEach(track => track.stop());
+      mediaRecorder.stream.getTracks().forEach((track) => track.stop());
       mediaRecorder.stop();
     });
   };
@@ -210,13 +212,11 @@ function App() {
     await stopScreenRecording();
   };
 
-
   const saveRecording = async () => {
-    let username = 'anonymous';
-    let appState = {}
+    let username = "anonymous";
+    let appState = {};
 
     if (window.GlitchReel) {
-
       if (window.GlitchReel.username) {
         username = window.GlitchReel.username;
       }
@@ -224,7 +224,6 @@ function App() {
       if (window.GlitchReel.state) {
         appState = window.GlitchReel.state;
       }
-
     }
 
     const uuid = generateUUID();
@@ -232,26 +231,33 @@ function App() {
     const finalBrowserEvents = browserEvents.map((event) => event);
 
     try {
-      const { browser, os, windowSize, country, basicInfo } = await getClientDetails(apiKey);
+      const { browser, os, windowSize, country, basicInfo } =
+        await getClientDetails(apiKey);
 
       finalBrowserEvents.push({
         eventType: "basic",
-        timestamp: + new Date(),
-        ...basicInfo
+        timestamp: +new Date(),
+        ...basicInfo,
       });
 
-      const timestampUpdatedFinalBrowserEvents = finalBrowserEvents.map((event) => ({
-        ...event,
-        timestamp: event.timestamp - startTime,
-      }));
+      const timestampUpdatedFinalBrowserEvents = finalBrowserEvents.map(
+        (event) => ({
+          ...event,
+          timestamp: event.timestamp - startTime,
+        })
+      );
 
-      const browserDataBlob = JSON.stringify(replaceSecrets(timestampUpdatedFinalBrowserEvents));
+      const browserDataBlob = JSON.stringify(
+        replaceSecrets(timestampUpdatedFinalBrowserEvents)
+      );
 
       const buggyBlob = new Blob(videoChunks, { type: "video/webm" });
 
       const durationInMs = endTime - startTime;
 
-      const videoBlob = await fixWebmDuration(buggyBlob, durationInMs, { logger: false })
+      const videoBlob = await fixWebmDuration(buggyBlob, durationInMs, {
+        logger: false,
+      });
 
       // Start both upload operations in parallel
       const [screenResponse, browserResponse] = await Promise.all([
@@ -264,7 +270,7 @@ function App() {
           .from("recording-data")
           .upload(`myrecs/browser-recording-${uuid}.json`, browserDataBlob, {
             contentType: "application/json",
-          })
+          }),
       ]);
 
       const { data: screenData, error: screenError } = screenResponse;
@@ -274,25 +280,22 @@ function App() {
       videoChunks = [];
       browserEvents = [];
 
-      await supabase
-        .from("recordings")
-        .insert([
-          {
-            video_file_key: screenData?.fullPath,
-            events_file_key: browserData?.fullPath,
-            user_id: apiKey,
-            browser: browser,
-            os,
-            window_size: windowSize,
-            country,
-            duration: Math.round((durationInMs) / 1000), // Round off the duration
-            user_name: username,
-            app_state: replaceSecrets(appState),
-          },
-        ]);
+      await supabase.from("recordings").insert([
+        {
+          video_file_key: screenData?.fullPath,
+          events_file_key: browserData?.fullPath,
+          user_id: apiKey,
+          browser: browser,
+          os,
+          window_size: windowSize,
+          country,
+          duration: Math.round(durationInMs / 1000), // Round off the duration
+          user_name: username,
+          app_state: replaceSecrets(appState),
+        },
+      ]);
 
       setIsBeingSaved(false);
-
     } catch (error) {
       alert("There was an error saving the recording. Please try again later.");
 
@@ -301,26 +304,24 @@ function App() {
       console.error("Could not get client details: ", error);
       return;
     }
-
   };
 
   const startRecording = async () => {
     startScreenRecording();
 
     const consoleRecorder = browserConsoleRecord.getRecordConsolePlugin();
-    const networkRecorder = getRecordNetworkPlugin()
+    const networkRecorder = getRecordNetworkPlugin();
 
+    networkRecorder.observer(
+      (e) => {
+        const request = e.requests[0] || {};
 
-    networkRecorder.observer((e) => {
-
-      const request = e.requests[0] || {};
-
-      browserEvents.push({
-        eventType: "network",
-        timestamp: + new Date(),
-        ...request,
-      });
-    },
+        browserEvents.push({
+          eventType: "network",
+          timestamp: +new Date(),
+          ...request,
+        });
+      },
       window,
       {
         initiatorTypes: ["fetch", "xmlhttprequest"],
@@ -330,41 +331,36 @@ function App() {
       }
     );
 
-
-    consoleRecorder.observer((e) => {
-      browserEvents.push({
-        eventType: "console",
-        timestamp: + new Date(),
-        ...e,
-      });
-    },
+    consoleRecorder.observer(
+      (e) => {
+        browserEvents.push({
+          eventType: "console",
+          timestamp: +new Date(),
+          ...e,
+        });
+      },
       window,
-      {
-
-      }
-    )
-  }
+      {}
+    );
+  };
 
   useEffect(() => {
     const handleBeforeUnload = (e) => {
-
       if (isRecording) {
         e.preventDefault();
-        e.returnValue = 'You have a recording in progress. Are you sure you want to leave?';
+        e.returnValue =
+          "You have a recording in progress. Are you sure you want to leave?";
       }
-
     };
 
     // Add the event listener
-    window.addEventListener('beforeunload', handleBeforeUnload);
+    window.addEventListener("beforeunload", handleBeforeUnload);
 
     // Clean up the event listener
     return () => {
-      window.removeEventListener('beforeunload', handleBeforeUnload);
+      window.removeEventListener("beforeunload", handleBeforeUnload);
     };
   }, [isRecording]); // Empty dependency array ensures this runs only once when the component mounts
-
-
 
   return (
     <>
@@ -380,16 +376,18 @@ function App() {
             padding: "10px",
             borderRadius: "5px",
             boxShadow: "0 0 10px rgba(0, 0, 0, 0.2)",
-            display: 'flex',
-            alignItems: 'center',
+            display: "flex",
+            alignItems: "center",
           }}
         >
-          <img src={`data:image/png;base64,${loadingGif}`} style={{
-            width: '24px',
-          }} />
+          <img
+            src={`data:image/png;base64,${loadingGif}`}
+            style={{
+              width: "24px",
+            }}
+          />
         </div>
-      )
-      }
+      )}
 
       {isRecording && !isBeingSaved && (
         <button
@@ -414,66 +412,81 @@ function App() {
       )}
 
       {isDialogOpen && (
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          width: '100vw',
-          height: '100vh',
-          backdropFilter: 'blur(5px)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 1
-        }}>
-          <div style={{
-            width: '40rem',
-            padding: '1rem',
-            backgroundColor: 'white',
-            boxShadow: '0px 0px 10px 0px rgba(0,0,0,0.5)',
-            zIndex: 2,
-            position: 'relative',  // Added to position the close icon correctly
-          }}>
-            <div style={{
-              position: 'absolute',
-              top: '1rem',
-              right: '1rem',
-              cursor: 'pointer',
-              color: 'gray',
-            }}>
+        <div
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: "100vw",
+            height: "100vh",
+            backdropFilter: "blur(5px)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 1,
+          }}
+        >
+          <div
+            style={{
+              width: "40rem",
+              padding: "1rem",
+              backgroundColor: "white",
+              boxShadow: "0px 0px 10px 0px rgba(0,0,0,0.5)",
+              zIndex: 2,
+              position: "relative", // Added to position the close icon correctly
+            }}
+          >
+            <div
+              style={{
+                position: "absolute",
+                top: "1rem",
+                right: "1rem",
+                cursor: "pointer",
+                color: "gray",
+              }}
+            >
               <X size={18} onClick={() => setIsDialogOpen(false)} />
             </div>
-            <div style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}>
-              <div style={{
-                marginTop: '2rem',
-                marginBottom: '1rem',
-                fontWeight: 'bold',
-              }}>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <div
+                style={{
+                  marginTop: "2rem",
+                  marginBottom: "1rem",
+                  fontWeight: "bold",
+                }}
+              >
                 Send over a bug report to the team
               </div>
 
-              <div style={{
-                padding: '0 3rem',
-                textAlign: 'center',
-                marginBottom: '1.5rem',
-              }}>
-                Press the record button below to start recording your screen, show us the bug you're facing and then press the stop button to save the recording. We'll take care of the rest.
+              <div
+                style={{
+                  padding: "0 3rem",
+                  textAlign: "center",
+                  marginBottom: "1.5rem",
+                }}
+              >
+                Press the record button below to start recording your screen,
+                show us the bug you're facing and then press the stop button to
+                save the recording. We'll take care of the rest.
               </div>
 
-              <button style={{
-                padding: '0.5rem 1rem',
-                backgroundColor: 'blue',
-                color: 'white',
-                border: 'none',
-                borderRadius: '5px',
-                cursor: 'pointer',
-                marginBottom: '1rem',
-              }}
+              <button
+                style={{
+                  padding: "0.5rem 1rem",
+                  backgroundColor: "blue",
+                  color: "white",
+                  border: "none",
+                  borderRadius: "5px",
+                  cursor: "pointer",
+                  marginBottom: "1rem",
+                }}
                 onClick={() => {
                   setIsDialogOpen(false);
                   startRecording();
@@ -485,7 +498,6 @@ function App() {
           </div>
         </div>
       )}
-
     </>
   );
 }

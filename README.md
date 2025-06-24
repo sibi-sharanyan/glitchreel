@@ -13,8 +13,6 @@ On backend you would need to have these env keys in Supabase
 
 SUPABASE_URL=
 SUPABASE_SERVICE_ROLE_KEY=
-IPINFO_TOKEN=
-RESEND_API_KEY=
 
 The directory integration_script is the script that will be used to integrate the app with your target website. You need to craete a .env there as well and add the following
 
@@ -48,6 +46,25 @@ git clone https://github.com/your-username/your-repo.git
 cd your-repo
 
 Replace https://your-project-id.supabase.co with their own Supabase project URL.
+
+### 4. 🗃️ Run Database Migrations
+
+Before setting up storage, you need to apply the database schema:
+
+1. Make sure you have the Supabase CLI installed:
+   ```bash
+   npm install -g supabase
+   ```
+
+2. Reset the database with migrations (this will apply all migrations from `supabase/migrations`):
+   ```bash
+   supabase db reset
+   ```
+   
+   This command will:
+   - Drop the existing database schema
+   - Apply all migration files from `supabase/migrations/`
+   - Set up the required tables and functions
 
 ## 📦 Setting Up Supabase Storage
 

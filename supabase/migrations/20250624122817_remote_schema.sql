@@ -56,8 +56,6 @@ ALTER TABLE ONLY "public"."recordings"
 
 CREATE INDEX "recordings_new_id_index" ON "public"."recordings" USING "btree" ("id");
 
-CREATE OR REPLACE TRIGGER "send-email-on-new-recording" AFTER INSERT ON "public"."recordings" FOR EACH ROW EXECUTE FUNCTION "supabase_functions"."http_request"('https://your-project-id.supabase.co/functions/v1/send-email', 'POST', '{"Content-type":"application/json"}', '{}', '1000');
-
 ALTER TABLE ONLY "public"."recordings"
     ADD CONSTRAINT "recordings_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "auth"."users"("id") ON UPDATE CASCADE;
 

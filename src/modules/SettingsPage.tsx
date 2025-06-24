@@ -1,4 +1,3 @@
-import React from "react";
 import { useAuth } from "./AuthProvider";
 
 export default function SettingsPage() {

@@ -2,7 +2,6 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
@@ -14,14 +13,8 @@ import dayjs from "dayjs";
 import { getDuration } from "@/utils/common";
 import LoadingIndicator from "./LoadingIndicator";
 import { supabase } from "@/main";
-import UpgradeNotification from "./UpgradeNotification";
-import { useAuth } from "./AuthProvider";
 
 export default function RecordingsTable() {
-  const { user } = useAuth();
-
-  const isOnFreePlan = user?.user_metadata?.subscribed_plan === "free_forever";
-
   const { isLoading, data } = useQuery({
     queryKey: ["recordings"],
     queryFn: async () => {
@@ -60,8 +53,6 @@ export default function RecordingsTable() {
 
   return (
     <div className="flex flex-col space-y-4 w-10/12">
-      {isOnFreePlan && <UpgradeNotification />}
-
       <div className="mt-7 text-xl font-semibold">Recordings</div>
 
       <ScrollArea

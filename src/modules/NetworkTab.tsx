@@ -16,8 +16,6 @@ import {
 } from "@/components/ui/table";
 import clsx from "clsx";
 
-import { Resizable } from "re-resizable";
-
 import RequestInfoPanel from "./RequestInfoPanel";
 
 const getHumanReadableSize = (size: number) => {

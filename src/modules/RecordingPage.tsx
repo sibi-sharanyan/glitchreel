@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import React, { useEffect } from "react";
 import { useParams } from "react-router-dom";
-import RRWebPlayer from "./RrwebPlayer";
 import {
   getBasicEvent,
   getConsoleEvents,
@@ -17,25 +16,8 @@ import { Clipboard, RefreshCcw } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import LoadingIndicator from "./LoadingIndicator";
 import { supabase } from "@/main";
-import { useAuth } from "./AuthProvider";
-import UpgradeNotification from "./UpgradeNotification";
-
-const convertBlobToString = (blob: Blob) => {
-  return new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      resolve(reader.result as string);
-    };
-    reader.onerror = reject;
-    reader.readAsText(blob);
-  });
-};
 
 export default function RecordingPage() {
-  const { user } = useAuth();
-
-  const isOnFreePlan = true;
-
   const params = useParams();
   const { toast } = useToast();
 
@@ -132,7 +114,6 @@ export default function RecordingPage() {
 
   return (
     <div className="h-screen">
-      {isOnFreePlan && <UpgradeNotification />}
       <div className="h-[calc(100%-0.7rem)]">
         <div className="flex items-center w-full justify-between pt-5">
           <img src={Logo} className="w-32 ml-6" />
@@ -155,7 +136,14 @@ export default function RecordingPage() {
         <div className="flex items-start pt-10 h-[calc(100%-8rem)]">
           <div className="w-2/3">
             <ReactPlayer
-              url={data?.videoUrl}
+              url={
+                data?.videoUrl?.includes("kong:8000")
+                  ? data.videoUrl.replace(
+                      "http://kong:8000",
+                      import.meta.env.VITE_SUPABASE_PROJECT_URL
+                    )
+                  : data?.videoUrl
+              }
               controls={true}
               width={"100%"}
               height={"100%"}
