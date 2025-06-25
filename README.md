@@ -1,216 +1,243 @@
-GlitchReel makes it easy for your users to report bugs right from your web app.
-When something goes wrong, they click a button to send a bug report.
-GlitchReel automatically records the screen, captures console logs, and tracks network activity.
-Developers get everything they need to understand and fix the problem quickly.
-No more guessing or endless back-and-forth with users.
 
+<p align="center">
+  <img src="https://www.glitchreel.dev/_astro/glitchreel-logo.Be4UyIeX_2to2O0.svg" alt="GlitchReel Logo" width="300" />
+</p>
 
-# 🏗️ GlitchReel Project Directory Structure
+**GlitchReel makes it easy for your users to report bugs directly from your web app.**
 
-Your GlitchReel project is organized into **3 main components**, each serving a distinct purpose in the bug tracking ecosystem:
+When something breaks, your users can simply click a button to submit a bug report.
 
-## 📁 **1. `app/` - Dashboard UI (React Frontend)**
-The main user interface for the GlitchReel dashboard where users manage and view bug reports.
+GlitchReel automatically captures:
 
-**Key Components:**
-- **Frontend Framework:** React + Vite + TypeScript
-- **Styling:** Tailwind CSS with shadcn/ui components
-- **Main Features:**
-  - User authentication (`AuthProvider.tsx`, `LoginPage.tsx`)
-  - Dashboard for viewing recordings (`Dashboard.tsx`)
-  - Recording playback (`RrwebPlayer.tsx`, `RecordingPage.tsx`)
-  - Settings and integration management (`SettingsPage.tsx`, `IntegratePage.tsx`)
-  - Network and browser data analysis (`NetworkTab.tsx`, `BrowserDataPanel.tsx`)
+- Screen recording with audio
+- Console logs
+- Network requests  
 
-**Structure:**
-```
-app/
-├── src/
-│   ├── modules/          # Main application components
-│   ├── components/ui/    # Reusable UI components (shadcn/ui)
-│   ├── store/           # State management
-│   └── utils/           # Helper utilities
-├── package.json         # Dependencies for dashboard
-└── vite.config.ts       # Vite configuration
-```
+So your team can debug issues fast, without endless back-and-forth.
+
+> Imagine Loom, but fully integrated into your web app, and also capturing network requests and console logs.
 
 ---
 
-## 📁 **2. `integration_script/` - Tracking SDK**
-The JavaScript SDK that gets embedded into client websites to capture user sessions and bug data.
+## 🏟️ Project Structure
 
-**Key Components:**
-- **Framework:** Vite + TypeScript (for building the tracking script)
-- **Main Features:**
-  - Session recording (`plugins/record.ts`)
-  - Console log capture (`plugins/console-record.js`)
-  - Network request monitoring
-  - Browser data collection
-  - Real-time data transmission to Supabase
+The repository is divided into **3 core components**:
 
-**Structure:**
-```
-integration_script/
-├── src/
-│   ├── plugins/         # Recording and tracking plugins
-│   ├── store/          # Client-side state management
-│   └── utils/          # Utility functions for tracking
-├── package.json        # Dependencies for tracking script
-└── vite.config.ts      # Build configuration for SDK
-```
+### 1️⃣ `app/` — Dashboard UI (React Frontend)
+
+The admin interface where your team manages and reviews incoming bug reports.
+
+**Tech Stack:**
+- React + Vite + TypeScript
+- TailwindCSS (with `shadcn/ui` components)
+
+**Key Features:**
+- User authentication
+- Dashboard view of all recordings
+- Full session playback
+- Network & browser data analysis
+- Settings & integration management
 
 ---
 
-## 📁 **3. `supabase/` - Backend Infrastructure**
-The backend services, database schema, and serverless functions.
+### 2️⃣ `integration_script/` — Client SDK
 
-**Key Components:**
-- **Database:** PostgreSQL with migrations
-- **Edge Functions:** Serverless API endpoints
-- **Storage:** File storage for recordings
+The SDK your users embed on their web apps to capture bug data.
 
-**Structure:**
-```
-supabase/
-├── functions/          # Edge Functions (serverless API)
-│   ├── get-recording/  # API to retrieve session recordings
-│   └── _shared/        # Shared utilities across functions
-├── migrations/         # Database schema and updates
-└── config.toml         # Supabase configuration
-```
+**Tech Stack:**
+- Vite + TypeScript
+
+**Core Features:**
+- Session recording
+- Console log capture
+- Network request tracking
+- Browser metadata collection
 
 ---
 
-## 🔧 **Environment Configuration Needed**
+### 3️⃣ `supabase/` — Backend (Supabase Infrastructure)
 
-Based on this structure, you'll need **3 separate `.env` files**:
+Handles storage, APIs, and database management.
 
-### 1. `app/.env` (Dashboard)
+**Tech Stack:**
+- Supabase (PostgreSQL, Edge Functions, Storage)
+
+---
+
+## 🔧 Environment Setup
+
+You'll need **two separate `.env` files** for the frontend and SDK:
+
+### `app/.env` (Dashboard UI)
+
 ```env
 VITE_SUPABASE_PROJECT_URL=
 VITE_SUPABASE_API_KEY=
 ```
 
-### 2. `integration_script/.env` (Tracking SDK)
+### `integration_script/.env` (Client SDK)
+
 ```env
 VITE_SUPABASE_PROJECT_URL=
 VITE_SUPABASE_API_KEY=
 ```
 
-### 3. `supabase/.env` (Backend Functions)
-```env
-SUPABASE_URL=
-SUPABASE_SERVICE_ROLE_KEY=
-```
+No `.env` file is needed inside `supabase/`.
 
-This architecture follows a **modular approach** where each component can be developed, deployed, and scaled independently while working together to provide a complete bug tracking solution.
+---
 
-Run UI with npm run dev
+## 🚀 Running the Project
 
-In .env add
-
-VITE_SUPABASE_PROJECT_URL=
-VITE_SUPABASE_API_KEY=
-
-Refer this to run Supabase locally
-https://supabase.com/docs/guides/local-development/cli/getting-started?queryGroups=platform&platform=macos#running-supabase-locally
-
-
-On backend you would need to have these env keys in Supabase
-
-SUPABASE_URL=
-SUPABASE_SERVICE_ROLE_KEY=
-
-The directory integration_script is the script that will be used to integrate the app with your target website. You need to craete a .env there as well and add the following
-
-VITE_SUPABASE_PROJECT_URL=
-VITE_SUPABASE_API_KEY=
-
-
-## 🛠️ Setting up Supabase Backend
-
-To replicate the Supabase backend used in this project:
-
-### 1. 🧱 Create a Supabase project
-Go to [https://app.supabase.com](https://app.supabase.com), sign in, and create a new project.
-
-### 2. 🧪 Get your database credentials
-From the Supabase Dashboard:
-- Go to **Project Settings → Database**
-- Note down:
-  - Host
-  - Port (5432)
-  - Database name
-  - User (usually `postgres`)
-  - Password
-
-Or click the "Connection string" option and copy the **`psql` connection string**.
-
-### 3. ⬇️ Clone this repo and go to the project directory
+### 1️⃣ Clone the repo
 
 ```bash
-git clone https://github.com/your-username/your-repo.git
-cd your-repo
+git clone https://github.com/sibi-sharanyan/glitchreel.git
+cd glitchreel
+```
 
-Replace https://your-project-id.supabase.co with their own Supabase project URL.
+### 2️⃣ Running the GlitchReel UI (app/)
 
-### 4. 🗃️ Run Database Migrations
+```bash
+cd app
+npm install
+npm run dev
+```
 
-Before setting up storage, you need to apply the database schema:
+The GlitchReel UI will run on **port 3007**.
 
-1. Make sure you have the Supabase CLI installed:
-   ```bash
-   npm install -g supabase
-   ```
+### 3️⃣ Build and Serve the Client SDK
 
-2. Reset the database with migrations (this will apply all migrations from `supabase/migrations`):
-   ```bash
-   supabase db reset
-   ```
-   
-   This command will:
-   - Drop the existing database schema
-   - Apply all migration files from `supabase/migrations/`
-   - Set up the required tables and functions
+```bash
+cd integration_script
+npm install
+npm run build
+```
 
-## 📦 Setting Up Supabase Storage
+After building, the SDK files will be available in the `dist/` folder.
 
-Follow these steps to recreate the required storage setup:
+To make the SDK accessible for integration into your web app, you need to serve the `dist/` folder using any static web server. For simplicity, you can use **Live Server** (VSCode extension) during initial setup:
+
+- Install the **Live Server** extension.
+- Open the `integration_script` directory in VSCode.
+- Right-click on the `dist/` folder and select **Open with Live Server**.
+- This will serve your SDK at a URL like `http://localhost:<port>/dist/`.
+
+> ⚠ **Note:** This server needs to be accessible by the web app that embeds the SDK. In production, you should host these files on your own static hosting (e.g., S3, Cloudflare Pages, Vercel, etc.) and use that URL when embedding.
 
 ---
 
-### 🪣 1. Create the Storage Bucket
+## 🛠️ Setting Up Supabase Backend (Self-Hosting)
 
-1. Go to **Supabase Dashboard → Storage**
-2. Click **New bucket**
-3. Name the bucket exactly:
+You can self-host the entire Supabase backend locally or on your own infrastructure. Here's how:
 
+### 1️⃣ Install Supabase CLI
+
+You'll need Node.js installed (recommended version >= 18.x).
+
+```bash
+npm install -g supabase
+```
+
+### 2️⃣ Start Supabase (using the provided config)
+
+Inside your cloned GlitchReel repo (which already contains `supabase/config.toml`), simply run:
+
+```bash
+supabase start
+```
+
+This will start the full Supabase stack locally using your provided configuration.
+
+### 3️⃣ Apply the database migrations
+
+Once Supabase is up and running:
+
+```bash
+cd supabase
+supabase db reset
+```
+
+This will reset and apply all required database migrations.
+
+### 4️⃣ Retrieve your local API keys
+
+Run:
+
+```bash
+supabase status
+```
+
+You'll get:
+
+- `Project URL`
+- `anon public key`
+
+### 5️⃣ Update environment variables
+
+Use these values to fill in your `.env` files:
+
+#### `app/.env`
+
+```env
+VITE_SUPABASE_PROJECT_URL=<your local project URL>
+VITE_SUPABASE_API_KEY=<your anon public key>
+```
+
+#### `integration_script/.env`
+
+```env
+VITE_SUPABASE_PROJECT_URL=<your local project URL>
+VITE_SUPABASE_API_KEY=<your anon public key>
+```
+
+### 6️⃣ Setup Supabase Storage Bucket
+
+#### Create Storage Bucket
+
+- Open `Supabase Studio` locally at `http://localhost:54323`
+- Navigate to **Storage → New Bucket**
+- Name it:
+
+```
 recording-data
+```
 
-4. Set the bucket to **Public**
-5. Click **Create**
+- Set it to **Public** for simplicity.
 
----
+> ⚠️ **Warning:** Public buckets are recommended only for local testing. For production, configure proper access controls.
 
-### 🔐 2. Add a Policy to Allow Uploads
+#### Create `myrecs` Directory
 
-1. Go to **Storage → Policies** (left sidebar)
-2. Click on the bucket `recording-data`
-3. Click **New policy**
+- Inside the bucket, create a folder named:
 
-Fill in the details:
+```
+myrecs
+```
 
-- **Name**: Allow tracking script to upload
-- **Action**: INSERT
-- **Target table**: storage.objects
+#### Create Storage Policy
 
-**Policy condition:**
+- Go to **Storage → Policies → recording-data → New Policy**
+
+**Policy Details:**
+
+- Name: `Allow tracking script to upload`
+- Action: `INSERT`
+- Target table: `storage.objects`
+- Expression:
 
 ```sql
 bucket_id = 'recording-data'
+```
 
-Check expression:
+- Check Expression: `true`
 
-true
+---
 
-	4.	Save the policy
+## ✅ Summary
+
+Once your self-hosted Supabase backend is configured, you can:
+
+- Run the GlitchReel UI
+- Serve the SDK for integration
+- Use the SDK in your web app to collect bug reports
+- View full user sessions with logs and network activity
