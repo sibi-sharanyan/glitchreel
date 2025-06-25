@@ -3,6 +3,9 @@
   <img src="https://www.glitchreel.dev/_astro/glitchreel-logo.Be4UyIeX_2to2O0.svg" alt="GlitchReel Logo" width="300" />
 </p>
 
+<img width="1487" alt="image" src="https://github.com/user-attachments/assets/727b80fb-ffc7-4a1b-8b0d-9766303141cc" />
+
+
 **GlitchReel makes it easy for your users to report bugs directly from your web app.**
 
 When something breaks, your users can simply click a button to submit a bug report.
