@@ -1,3 +1,110 @@
+GlitchReel makes it easy for your users to report bugs right from your web app.
+When something goes wrong, they click a button to send a bug report.
+GlitchReel automatically records the screen, captures console logs, and tracks network activity.
+Developers get everything they need to understand and fix the problem quickly.
+No more guessing or endless back-and-forth with users.
+
+
+# 🏗️ GlitchReel Project Directory Structure
+
+Your GlitchReel project is organized into **3 main components**, each serving a distinct purpose in the bug tracking ecosystem:
+
+## 📁 **1. `app/` - Dashboard UI (React Frontend)**
+The main user interface for the GlitchReel dashboard where users manage and view bug reports.
+
+**Key Components:**
+- **Frontend Framework:** React + Vite + TypeScript
+- **Styling:** Tailwind CSS with shadcn/ui components
+- **Main Features:**
+  - User authentication (`AuthProvider.tsx`, `LoginPage.tsx`)
+  - Dashboard for viewing recordings (`Dashboard.tsx`)
+  - Recording playback (`RrwebPlayer.tsx`, `RecordingPage.tsx`)
+  - Settings and integration management (`SettingsPage.tsx`, `IntegratePage.tsx`)
+  - Network and browser data analysis (`NetworkTab.tsx`, `BrowserDataPanel.tsx`)
+
+**Structure:**
+```
+app/
+├── src/
+│   ├── modules/          # Main application components
+│   ├── components/ui/    # Reusable UI components (shadcn/ui)
+│   ├── store/           # State management
+│   └── utils/           # Helper utilities
+├── package.json         # Dependencies for dashboard
+└── vite.config.ts       # Vite configuration
+```
+
+---
+
+## 📁 **2. `integration_script/` - Tracking SDK**
+The JavaScript SDK that gets embedded into client websites to capture user sessions and bug data.
+
+**Key Components:**
+- **Framework:** Vite + TypeScript (for building the tracking script)
+- **Main Features:**
+  - Session recording (`plugins/record.ts`)
+  - Console log capture (`plugins/console-record.js`)
+  - Network request monitoring
+  - Browser data collection
+  - Real-time data transmission to Supabase
+
+**Structure:**
+```
+integration_script/
+├── src/
+│   ├── plugins/         # Recording and tracking plugins
+│   ├── store/          # Client-side state management
+│   └── utils/          # Utility functions for tracking
+├── package.json        # Dependencies for tracking script
+└── vite.config.ts      # Build configuration for SDK
+```
+
+---
+
+## 📁 **3. `supabase/` - Backend Infrastructure**
+The backend services, database schema, and serverless functions.
+
+**Key Components:**
+- **Database:** PostgreSQL with migrations
+- **Edge Functions:** Serverless API endpoints
+- **Storage:** File storage for recordings
+
+**Structure:**
+```
+supabase/
+├── functions/          # Edge Functions (serverless API)
+│   ├── get-recording/  # API to retrieve session recordings
+│   └── _shared/        # Shared utilities across functions
+├── migrations/         # Database schema and updates
+└── config.toml         # Supabase configuration
+```
+
+---
+
+## 🔧 **Environment Configuration Needed**
+
+Based on this structure, you'll need **3 separate `.env` files**:
+
+### 1. `app/.env` (Dashboard)
+```env
+VITE_SUPABASE_PROJECT_URL=
+VITE_SUPABASE_API_KEY=
+```
+
+### 2. `integration_script/.env` (Tracking SDK)
+```env
+VITE_SUPABASE_PROJECT_URL=
+VITE_SUPABASE_API_KEY=
+```
+
+### 3. `supabase/.env` (Backend Functions)
+```env
+SUPABASE_URL=
+SUPABASE_SERVICE_ROLE_KEY=
+```
+
+This architecture follows a **modular approach** where each component can be developed, deployed, and scaled independently while working together to provide a complete bug tracking solution.
+
 Run UI with npm run dev
 
 In .env add
