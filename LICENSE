@@ -1,0 +1,28 @@
+Business Source License 1.1 (BUSL-1.1)
+
+Licensor: Sibi Sharanyan
+Licensed Work: GlitchReel
+
+Additional Terms:
+Effective Date: June 25, 2025
+Change Date: None specified (remains under BUSL 1.1 indefinitely unless otherwise stated)
+
+Licensed Work: The software code and associated materials located in the GlitchReel repository.
+
+License Grant:
+Subject to the terms of this license, Licensor grants you a non-exclusive, worldwide, non-sublicensable, non-transferable license to use, copy, modify, create derivative works, and distribute the Licensed Work, solely for Non-Production Use.
+
+“Non-Production Use” means any use of the Licensed Work that does not involve providing a product or service to third parties, internal or external, for commercial purposes. You may use the Licensed Work for evaluation, development, testing, personal projects, or academic purposes.
+
+Restrictions:
+	•	You may not use the Licensed Work for any production deployment, SaaS offering, hosting service, or any commercial purpose without receiving a separate commercial license from the Licensor.
+	•	You may not remove or alter any proprietary notices or attributions included in the Licensed Work.
+	•	You may not sublicense or redistribute the Licensed Work under any other license.
+
+Change Date:
+There is no currently scheduled Change Date. The Licensed Work will remain under the Business Source License 1.1 unless Licensor explicitly designates a change.
+
+Disclaimer:
+THE LICENSED WORK IS PROVIDED “AS IS” WITHOUT WARRANTY OF ANY KIND. LICENSOR DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. LICENSOR SHALL NOT BE LIABLE FOR ANY DAMAGES ARISING OUT OF OR RELATED TO THE USE OF THE LICENSED WORK.
+
+For the full text of the Business Source License 1.1, see: https://mariadb.com/bsl11/
