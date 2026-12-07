@@ -1,6 +1,6 @@
 
 <p align="center">
-  <img src="https://www.glitchreel.dev/_astro/glitchreel-logo.Be4UyIeX_2to2O0.svg" alt="GlitchReel Logo" width="300" />
+  <img src="app/src/assets/logo.svg" alt="GlitchReel Logo" width="300" />
 </p>
 
 
